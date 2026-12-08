@@ -122,7 +122,7 @@ mod tests {
         assert_eq!(friendship.greater_id, 2);
         assert!(friendship.lesser_requested);
         assert!(within_five_seconds(friendship.requested_at, Utc::now()));
-        assert!(friendship.confirmed_at.is_none());
+        assert_eq!(friendship.confirmed_at, None);
 
         Ok(())
     }
