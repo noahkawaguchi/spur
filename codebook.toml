@@ -10,6 +10,7 @@ words = [
     "SNS",
     "Swatinem",
     "TLS",
+    "TOCTOU",
     "Twemoji",
     "Utc",
     "adduser",
