@@ -119,9 +119,10 @@ cov *ARGS: temp-db-start && temp-db-stop
 # Generate HTML test coverage report (in `target/llvm-cov/html`) and open in browser
 cov-open: (cov '--open')
 
-# Lint with Clippy, denying warnings
+# Lint with Clippy and ast-grep (https://github.com/ast-grep/ast-grep)
 lint:
     CARGO_BUILD_WARNINGS=deny cargo clippy --workspace --all-targets
+    ast-grep test && ast-grep scan --error
 
 # Check formatting
 fmt-check:

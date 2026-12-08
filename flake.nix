@@ -33,6 +33,7 @@
               ];
             })
 
+            ast-grep
             atlas
             cargo-llvm-cov
             codebook
