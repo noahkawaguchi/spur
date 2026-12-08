@@ -21,6 +21,7 @@ words = [
     "crypto",
     "direnv",
     "dotenv",
+    "dto",
     "dtolnay",
     "envrc",
     "f'docker",
