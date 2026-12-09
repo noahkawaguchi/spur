@@ -8,42 +8,42 @@
     };
   };
 
-  outputs =
-    { nixpkgs, rust-overlay, ... }:
-    {
-      devShells = nixpkgs.lib.genAttrs [ "aarch64-linux" "x86_64-linux" "aarch64-darwin" ] (
-        system:
-        let
-          pkgs = import nixpkgs {
-            inherit system;
-            overlays = [ rust-overlay.overlays.default ];
-          };
-        in
-        {
-          default = pkgs.mkShell {
-            packages = with pkgs; [
-              # Use nightly for formatting only
-              rust-bin.nightly.latest.rustfmt
+  outputs = { nixpkgs, rust-overlay, ... }: {
+    devShells = nixpkgs.lib.genAttrs [ "aarch64-linux" "x86_64-linux" "aarch64-darwin" ] (
+      system:
+      let
+        pkgs = import nixpkgs {
+          inherit system;
+          overlays = [ rust-overlay.overlays.default ];
+        };
+      in
+      {
+        default = pkgs.mkShell {
+          packages = with pkgs; [
+            # Use nightly for formatting only
+            rust-bin.nightly.latest.rustfmt
 
-              # Should match the Rust version in the `Dockerfile`
-              (rust-bin.stable."1.100.0".minimal.override {
-                extensions = [
-                  "rust-src"
-                  "rust-analyzer"
-                  "clippy"
-                  "llvm-tools"
-                ];
-              })
+            # Should match the Rust version in the `Dockerfile`
+            (rust-bin.stable."1.100.0".minimal.override {
+              extensions = [
+                "rust-src"
+                "rust-analyzer"
+                "clippy"
+                "llvm-tools"
+              ];
+            })
 
-              atlas
-              cargo-llvm-cov
-              codebook
-              just
-              python3
-              sqlx-cli
-            ];
-          };
-        }
-      );
-    };
+            ast-grep
+            atlas
+            cargo-llvm-cov
+            codebook
+            just
+            python3
+            sqlx-cli
+            tombi
+          ];
+        };
+      }
+    );
+  };
 }

@@ -182,27 +182,27 @@ mod tests {
         assert_eq!(post2.parent_id, Some(1));
         assert_eq!(post2.body, Some(post_body_2.to_string()));
         assert!(within_five_seconds(post2.created_at, Utc::now()));
-        assert!(post2.edited_at.is_none());
-        assert!(post2.archived_at.is_none());
-        assert!(post2.deleted_at.is_none());
+        assert_eq!(post2.edited_at, None);
+        assert_eq!(post2.archived_at, None);
+        assert_eq!(post2.deleted_at, None);
 
         assert_eq!(post3.id, 3);
         assert_eq!(post3.author_id, Some(3));
         assert_eq!(post3.parent_id, Some(2));
         assert_eq!(post3.body, Some(post_body_3.to_string()));
         assert!(within_five_seconds(post3.created_at, Utc::now()));
-        assert!(post3.edited_at.is_none());
-        assert!(post3.archived_at.is_none());
-        assert!(post3.deleted_at.is_none());
+        assert_eq!(post3.edited_at, None);
+        assert_eq!(post3.archived_at, None);
+        assert_eq!(post3.deleted_at, None);
 
         assert_eq!(post4.id, 4);
         assert_eq!(post4.author_id, Some(2));
         assert_eq!(post4.parent_id, Some(2));
         assert_eq!(post4.body, Some(post_body_4.to_string()));
         assert!(within_five_seconds(post4.created_at, Utc::now()));
-        assert!(post4.edited_at.is_none());
-        assert!(post4.archived_at.is_none());
-        assert!(post4.deleted_at.is_none());
+        assert_eq!(post4.edited_at, None);
+        assert_eq!(post4.archived_at, None);
+        assert_eq!(post4.deleted_at, None);
 
         Ok(())
     }

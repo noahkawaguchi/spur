@@ -418,7 +418,7 @@ mod tests {
                 )
                 .await?;
 
-                assert!(resp.headers().get(ACCESS_CONTROL_ALLOW_ORIGIN).is_none());
+                assert_eq!(resp.headers().get(ACCESS_CONTROL_ALLOW_ORIGIN), None);
 
                 Ok(())
             })

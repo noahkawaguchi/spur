@@ -27,7 +27,7 @@ impl AuthProvider for BcryptJwtAuthProvider {
         jsonwebtoken::encode(
             &Header::default(),
             &Claims::new(payload)?,
-            &EncodingKey::from_secret(self.jwt_secret.as_ref()),
+            &EncodingKey::from_secret(self.jwt_secret.as_ref())?,
         )
         .context("failed to create JWT")
     }
@@ -35,7 +35,7 @@ impl AuthProvider for BcryptJwtAuthProvider {
     fn validate_token(&self, token: &str) -> Result<i32> {
         jsonwebtoken::decode::<Claims>(
             token,
-            &DecodingKey::from_secret(self.jwt_secret.as_ref()),
+            &DecodingKey::from_secret(self.jwt_secret.as_ref())?,
             &Validation::default(),
         )?
         .claims

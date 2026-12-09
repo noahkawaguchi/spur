@@ -93,7 +93,16 @@ migration name:
 
 ####################################################################################################
 # Testing and code quality
+#
+# Additional tools to install if not using Nix:
+# - For test coverage reports: https://github.com/taiki-e/cargo-llvm-cov
+# - For linting (Rust): https://github.com/ast-grep/ast-grep
+# - For formatting (Rust): `rustup toolchain install nightly`
+# - For linting and formatting (TOML): https://github.com/tombi-toml/tombi
+# - For spell checking: https://github.com/blopker/codebook
 ####################################################################################################
+
+everything-flags := '--workspace --all-targets'
 
 # Run tests, lints, format checking, and spell checking to match CI
 ci-checks: (test '--quiet') lint fmt-check spell-check
@@ -109,29 +118,32 @@ test *ARGS: temp-db-start
 # Inner test helper with no setup/teardown (factored out for CI)
 [private]
 test-only *ARGS:
-    cargo test --workspace --all-targets {{ ARGS }}
+    cargo test {{ everything-flags }} {{ ARGS }}
 
-# Generate test coverage report and print summary (requires `cargo install cargo-llvm-cov`)
+# Generate test coverage report and print summary
 cov *ARGS: temp-db-start && temp-db-stop
-    DATABASE_URL={{temp-db-url}} SQLX_OFFLINE=true cargo llvm-cov {{ ARGS }} \
-        --workspace --all-targets
+    DATABASE_URL={{temp-db-url}} SQLX_OFFLINE=true cargo llvm-cov {{ everything-flags }} {{ ARGS }}
 
 # Generate HTML test coverage report (in `target/llvm-cov/html`) and open in browser
 cov-open: (cov '--open')
 
-# Lint with Clippy, denying warnings
+# Lint with Clippy, ast-grep, and Tombi (warnings as errors)
 lint:
-    CARGO_BUILD_WARNINGS=deny cargo clippy --workspace --all-targets
+    CARGO_BUILD_WARNINGS=deny cargo clippy {{ everything-flags }}
+    ast-grep test && ast-grep scan --error
+    tombi lint --error-on-warnings
 
-# Check formatting
+# Check formatting with rustfmt and Tombi
 fmt-check:
     RUSTUP_TOOLCHAIN=nightly cargo fmt --all --check && echo 'Formatting check passed'
+    tombi format --error-on-warnings --check --diff
 
-# Apply formatting changes
+# Apply formatting changes with rustfmt and Tombi
 fmt:
     RUSTUP_TOOLCHAIN=nightly cargo fmt --all
+    tombi format --diff
 
-# Check spelling with Codebook (https://github.com/blopker/codebook)
+# Check spelling with Codebook
 spell-check:
     git ls-files -z | xargs -0 codebook-lsp lint
 

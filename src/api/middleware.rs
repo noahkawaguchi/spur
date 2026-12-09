@@ -73,8 +73,8 @@ mod tests {
         mock_auth: impl Authenticator + 'static,
     ) -> Result<Response> {
         let mut req = Request::builder().method(Method::GET).uri(ID_ROUTE);
-        if let Some(bearer_tok) = header_val {
-            req = req.header(AUTHORIZATION, bearer_tok);
+        if let Some(bearer_token) = header_val {
+            req = req.header(AUTHORIZATION, bearer_token);
         }
         let req_body = req.body(Body::empty())?;
 
