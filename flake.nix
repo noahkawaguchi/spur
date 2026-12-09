@@ -40,6 +40,7 @@
             just
             python3
             sqlx-cli
+            tombi
           ];
         };
       }

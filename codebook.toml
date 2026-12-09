@@ -11,6 +11,7 @@ words = [
     "Swatinem",
     "TLS",
     "TOCTOU",
+    "Tombi",
     "Twemoji",
     "Utc",
     "adduser",
@@ -51,9 +52,5 @@ words = [
     "wget",
     "xzf",
 ]
-ignore_paths = [
-    "Cargo.lock",
-    "flake.lock",
-    ".sqlx/**/*",
-]
-ignore_patterns = ['\b[a-fA-F0-9]{64}\b']
+
+ignore_paths = ["Cargo.lock", "flake.lock", ".sqlx/**/*"]
